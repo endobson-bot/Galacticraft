@@ -250,6 +250,33 @@ public class GCPlayerHandler {
         return (sticky != -1) && player.isPotionActive(sticky);
     }
 
+    // --- EnderIO Soulbound & WitchingGadgets Soul Tether enchant support
+    private static Integer enderIOSoulboundID = null;
+    private static Integer wgSoulboundID = null;
+
+    private static void loadSoulboundIDs() {
+        enderIOSoulboundID = -1;
+        wgSoulboundID = -1;
+        for (Enchantment ench : Enchantment.enchantmentsList) {
+            if (ench == null) continue;
+            String name = ench.getName();
+            if ("enchantment.enderio.soulBound".equals(name)) {
+                enderIOSoulboundID = ench.effectId;
+            } else if ("enchantment.wg.soulbound".equals(name)) {
+                wgSoulboundID = ench.effectId;
+            }
+        }
+    }
+
+    public static boolean isSoulbound(ItemStack stack) {
+        if (stack == null) return false;
+        if (enderIOSoulboundID == null || wgSoulboundID == null) {
+            loadSoulboundIDs();
+        }
+        return (enderIOSoulboundID != -1 && EnchantmentHelper.getEnchantmentLevel(enderIOSoulboundID, stack) > 0)
+                || (wgSoulboundID != -1 && EnchantmentHelper.getEnchantmentLevel(wgSoulboundID, stack) > 0);
+    }
+
     private static void checkGear(EntityPlayerMP player, GCPlayerStats GCPlayer, boolean forceSend) {
         GCPlayer.maskInSlot = GCPlayer.extendedInventory.getStackInSlot(0);
         GCPlayer.gearInSlot = GCPlayer.extendedInventory.getStackInSlot(1);

@@ -368,6 +368,13 @@ public class GCPlayerStats implements IExtendedEntityProperties {
     public void copyFrom(GCPlayerStats oldData, boolean keepInv) {
         if (keepInv) {
             this.extendedInventory.copyInventory(oldData.extendedInventory);
+        } else {
+            for (int i = 0; i < this.extendedInventory.getSizeInventory(); i++) {
+                ItemStack stack = oldData.extendedInventory.getStackInSlot(i);
+                if (GCPlayerHandler.isSoulbound(stack)) {
+                    this.extendedInventory.setInventorySlotContents(i, ItemStack.copyItemStack(stack));
+                }
+            }
         }
 
         this.spaceStationDimensionData = oldData.spaceStationDimensionData;
