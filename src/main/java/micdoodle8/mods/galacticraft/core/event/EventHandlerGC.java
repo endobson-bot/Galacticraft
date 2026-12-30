@@ -673,7 +673,7 @@ public class EventHandlerGC {
                 for (int i = stats.extendedInventory.getSizeInventory() - 1; i >= 0; i--) {
                     final ItemStack stack = stats.extendedInventory.getStackInSlot(i);
 
-                    if (stack != null) {
+                    if (stack != null && !GCPlayerHandler.isSoulbound(stack)) {
                         ((EntityPlayerMP) event.entityLiving).func_146097_a(stack, true, false);
                         stats.extendedInventory.setInventorySlotContents(i, null);
                     }
